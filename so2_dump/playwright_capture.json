@@ -1,0 +1,37 @@
+{
+  "title": "05XbvwUX · Gofile",
+  "textPreview": "Skip to content\nGofile\nGuest 3115479994\nGuest account\nAdd account\nHome\nFile Manager\nPremium\nAPI\nFAQ\nContact\n@gofile_io\n05XbvwUX\n05XbvwUX\n\nDec 17, 2026, 05:00 AM\n1 item\n\npublic\nImport\n\nstandoff2.ipa\n\nDec 17, 2026, 05:00 AM\n1.9 GB\n\nDownload\nReport abuse\nHome\nTerms of Service\nPrivacy Policy\nAbuse Policy\nContact\n\nWOJTEK SAS © 2026\n·\nMade with\nby Gofile Team",
+  "contentsRequests": [
+    {
+      "url": "https://api.gofile.io/contents/05XbvwUX?page=1&pageSize=100&sortField=name&sortDirection=1",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "authorization": "Bearer BpMRdeSoPLgEFYPHSL44ibm23DTXxZwj",
+        "x-website-token": "f13768e8690716ff15220409da4b90deafe2c709b790d148c798b82153f7204a",
+        "referer": "https://gofile.io/",
+        "accept-language": "en-US",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"131\", \"Chromium\";v=\"131\", \"Not_A Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "x-bl": "en-US",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      }
+    }
+  ],
+  "api": [
+    {
+      "url": "https://api.gofile.io/accounts",
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"data\":{\"id\":\"3760ba55-3a73-49c9-9696-c8213bd3157b\",\"rootFolder\":\"6c80ee2e-83df-48da-942a-bedc3ff841c3\",\"tier\":\"guest\",\"token\":\"BpMRdeSoPLgEFYPHSL44ibm23DTXxZwj\"}}"
+    },
+    {
+      "url": "https://api.gofile.io/accounts/website",
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"data\":{\"ipTraffic\":{\"2026\":{\"12\":{\"9\":7403380,\"12\":92133290,\"13\":7407086,\"14\":56213158,\"15\":8701186,\"16\":526842885,\"17\":33152446,\"18\":33245736}}},\"id\":\"3760ba55-3a73-49c9-9696-c8213bd3157b\",\"createTime\":1797788141,\"email\":\"guest3115479994@gofile.io\",\"tier\":\"guest\",\"token\":\"BpMRdeSoPLgEFYPHSL44ibm23DTXxZwj\",\"rootFolder\":\"6c80ee2e-83df-48da-942a-bedc3ff841c3\",\"statsCurrent\":{\"folderCount\":0,\"fileCount\":0,\"storage\":0},\"ipinfo\":{\"_id\":\"3.41.128.0/17\",\"cidr\":\"3.41.128.0/17\",\"asnNumber\":\"AS14618\",\"asnName\":\"Amazon.com, Inc.\",\"asnDomain\":\"amazon.com\",\"asnType\":\"hosting\",\"country\":\"IE\",\"netblockId\":\"AMAZON-DUB\",\"netblockName\":\"Amazon Data Services Ireland Limited\",\"netblockSize\":\"32768\",\"netblockStatus\":\"REALLOCATION\",\"netblockDomain\":\"amazon.com\",\"createdAt\":1794611967,\"startIp\":53051392,\"endIp\":53084159,\"ipVersion\":4}}}"
+    },
+    {
+      "url": "https://api.gofile.io/contents/05XbvwUX?page=1&pageSize=100&sortField=name&sortDirection=1",
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"data\":{\"canAccess\":true,\"id\":\"9d4f7458-28c6-406b-9610-e9c8232afe9e\",\"type\":\"folder\",\"name\":\"05XbvwUX\",\"createTime\":1797512452,\"modTime\":1797512453,\"code\":\"05XbvwUX\",\"public\":true,\"totalDownloadCount\":0,\"totalSize\":1932245319,\"childrenCount\":1,\"children\":{\"54d1e882-3495-4f58-9248-899559f36fda\":{\"canAccess\":true,\"id\":\"54d1e882-3495-4f58-9248-899559f36fda\",\"parentFolder\":\"9d4f7458-28c6-406b-9610-e9c8232afe9e\",\"type\":\"file\",\"name\":\"standoff2.ipa\",\"createTime\":1797512453,\"modTime\":1797512453,\"code\":\"JsAgMXV7\",\"size\":1932245319,\"downloadCount\":0,\"md5\":\"1fb51556b79d6cc3fdacaea3ca7538d0\",\"mimetype\":\"application/zip\",\"servers\":[\"cold3\"],\"serverSelected\":\"cold3\",\"link\":\"https://cold3.gofile.io/download/web/54d1e882-3495-4f58-9248-899559f36fda/standoff2.ipa\"}}},\"metadata\":{\"totalCount\":1,\"totalPages\":1,\"page\":1,\"pageSize\":100,\"hasNextPage\":false}}"
+    }
+  ]
+}
