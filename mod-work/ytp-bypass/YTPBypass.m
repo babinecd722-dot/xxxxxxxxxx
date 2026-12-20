@@ -1,93 +1,78 @@
 #import <Foundation/Foundation.h>
-#import <objc/message.h>
 #import <objc/runtime.h>
 #import <substrate_shim.h>
 
-static BOOL YTPB_HookBool(Class cls, SEL sel, BOOL value) {
-    if (!cls || !sel) {
-        return NO;
+// Fast static IMPs (no blocks — avoids heap + retain traffic on every call).
+static BOOL YTPB_ReturnYES(id self, SEL _cmd) {
+    (void)self;
+    (void)_cmd;
+    return YES;
+}
+
+static BOOL YTPB_ReturnNO(id self, SEL _cmd) {
+    (void)self;
+    (void)_cmd;
+    return NO;
+}
+
+static BOOL YTPB_ReturnYESPin(id self, SEL _cmd, NSString *pin) {
+    (void)self;
+    (void)_cmd;
+    (void)pin;
+    return YES;
+}
+
+static double YTPB_ReturnZeroDouble(id self, SEL _cmd) {
+    (void)self;
+    (void)_cmd;
+    return 0.0;
+}
+
+static void YTPB_ReturnVoid(id self, SEL _cmd) {
+    (void)self;
+    (void)_cmd;
+}
+
+static void YTPB_ReturnVoidPinHandler(id self, SEL _cmd, NSString *msg, id unlockHandler, id closeHandler) {
+    (void)self;
+    (void)_cmd;
+    (void)msg;
+    (void)unlockHandler;
+    (void)closeHandler;
+}
+
+static void YTPB_ReturnVoidTitleMsg(id self, SEL _cmd, NSString *title, NSString *msg) {
+    (void)self;
+    (void)_cmd;
+    (void)title;
+    (void)msg;
+}
+
+static void YTPB_HookReplace(Class cls, SEL sel, IMP imp) {
+    if (!cls || !sel || !imp) {
+        return;
     }
     Method m = class_getInstanceMethod(cls, sel);
     if (!m) {
         m = class_getClassMethod(cls, sel);
     }
-    if (!m) {
-        return NO;
+    if (m) {
+        MSHookMessageEx(cls, sel, imp, NULL);
     }
-    IMP hook = imp_implementationWithBlock(^BOOL(id _self) {
-        (void)_self;
-        return value;
-    });
-    MSHookMessageEx(cls, sel, hook, NULL);
-    return YES;
-}
-
-static BOOL YTPB_HookBoolArg(Class cls, SEL sel, BOOL value) {
-    if (!cls || !sel) {
-        return NO;
-    }
-    Method m = class_getInstanceMethod(cls, sel);
-    if (!m) {
-        return NO;
-    }
-    IMP hook = imp_implementationWithBlock(^BOOL(id _self, NSString *pin) {
-        (void)_self;
-        (void)pin;
-        return value;
-    });
-    MSHookMessageEx(cls, sel, hook, NULL);
-    return YES;
-}
-
-static BOOL YTPB_HookDoubleZero(Class cls, SEL sel) {
-    if (!cls || !sel) {
-        return NO;
-    }
-    Method m = class_getInstanceMethod(cls, sel);
-    if (!m) {
-        return NO;
-    }
-    IMP hook = imp_implementationWithBlock(^double(id _self) {
-        (void)_self;
-        return 0.0;
-    });
-    MSHookMessageEx(cls, sel, hook, NULL);
-    return YES;
-}
-
-static BOOL YTPB_HookVoid(Class cls, SEL sel) {
-    if (!cls || !sel) {
-        return NO;
-    }
-    Method m = class_getInstanceMethod(cls, sel);
-    if (!m) {
-        m = class_getClassMethod(cls, sel);
-    }
-    if (!m) {
-        return NO;
-    }
-    IMP hook = imp_implementationWithBlock(^void(id _self) {
-        (void)_self;
-    });
-    MSHookMessageEx(cls, sel, hook, NULL);
-    return YES;
 }
 
 static void YTPB_ApplyFeatureDefaults(void) {
+    static const char *kKeys[] = {
+        "FEsubscriptions", "FEshorts", "FEuploads", "FEwhat_to_watch", "FElibrary",
+    };
     NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
-    NSArray<NSString *> *keys = @[
-        @"FEsubscriptions",
-        @"FEshorts",
-        @"FEuploads",
-        @"FEwhat_to_watch",
-        @"FElibrary",
-    ];
-    for (NSString *key in keys) {
-        [defs setBool:YES forKey:key];
-        [defs setObject:@YES forKey:key];
+    for (size_t i = 0; i < sizeof(kKeys) / sizeof(kKeys[0]); i++) {
+        NSString *key = @(kKeys[i]);
+        if (![defs boolForKey:key]) {
+            [defs setBool:YES forKey:key];
+        }
     }
     [defs removeObjectForKey:@"parentalURL"];
-    [defs synchronize];
 }
 
 static void YTPB_HookParentalManager(void) {
@@ -96,25 +81,27 @@ static void YTPB_HookParentalManager(void) {
         return;
     }
 
-    YTPB_HookBool(parental, @selector(isUnlocked), YES);
-    YTPB_HookBool(parental, @selector(needsUnlock), NO);
-    YTPB_HookBool(parental, @selector(isEnabled), YES);
-    YTPB_HookBool(parental, @selector(restrictsContent), NO);
-    YTPB_HookBool(parental, @selector(isValidPin:), YES);
-    YTPB_HookBoolArg(parental, @selector(verifyPin:), YES);
-    YTPB_HookDoubleZero(parental, @selector(lockoutRemaining));
+    YTPB_HookReplace(parental, @selector(isUnlocked), (IMP)YTPB_ReturnYES);
+    YTPB_HookReplace(parental, @selector(needsUnlock), (IMP)YTPB_ReturnNO);
+    YTPB_HookReplace(parental, @selector(isEnabled), (IMP)YTPB_ReturnYES);
+    YTPB_HookReplace(parental, @selector(restrictsContent), (IMP)YTPB_ReturnNO);
+    YTPB_HookReplace(parental, @selector(isValidPin:), (IMP)YTPB_ReturnYESPin);
+    YTPB_HookReplace(parental, @selector(verifyPin:), (IMP)YTPB_ReturnYESPin);
+    YTPB_HookReplace(parental, @selector(lockoutRemaining), (IMP)YTPB_ReturnZeroDouble);
 
-    YTPB_HookVoid(parental, @selector(refreshLockout));
-    YTPB_HookVoid(parental, @selector(showBlockWithTitle:message:));
-    YTPB_HookVoid(parental, @selector(showBlockWithMessage:unlockHandler:closeHandler:));
+    YTPB_HookReplace(parental, @selector(refreshLockout), (IMP)YTPB_ReturnVoid);
+    YTPB_HookReplace(parental, @selector(showBlockWithTitle:message:), (IMP)YTPB_ReturnVoidTitleMsg);
+    YTPB_HookReplace(parental, @selector(showBlockWithMessage:unlockHandler:closeHandler:),
+                     (IMP)YTPB_ReturnVoidPinHandler);
 }
 
 static void YTPB_HookDonationNags(void) {
     Class cls = objc_getClass("YTPDonationView");
-    if (cls) {
-        YTPB_HookVoid(cls, @selector(showDonationSheet));
-        YTPB_HookVoid(cls, @selector(showDonationReminder:));
+    if (!cls) {
+        return;
     }
+    YTPB_HookReplace(cls, @selector(showDonationSheet), (IMP)YTPB_ReturnVoid);
+    YTPB_HookReplace(cls, @selector(showDonationReminder:), (IMP)YTPB_ReturnVoid);
 }
 
 static void YTPBypassInstall(void) {
@@ -123,6 +110,9 @@ static void YTPBypassInstall(void) {
         YTPB_ApplyFeatureDefaults();
         YTPB_HookParentalManager();
         YTPB_HookDonationNags();
+#ifdef YTPB_DEBUG
+        NSLog(@"[YTPBypass] install complete (ParentalManager=%p)", objc_getClass("ParentalManager"));
+#endif
     });
 }
 
@@ -134,7 +124,3 @@ static void YTPBypassInstall(void) {
     YTPBypassInstall();
 }
 @end
-
-__attribute__((constructor(0))) static void YTPBypassInit(void) {
-    YTPBypassInstall();
-}
