@@ -6,3 +6,11 @@ raksamp/*.run.log
 raksamp/lite_run/
 raksamp/lite_debug_run/
 raksamp/lite_gui/
+
+# OG1.Chat RE (large binaries)
+og1chat/Og1.Chat.ipa
+og1chat/extracted/
+og1chat/hermes_out/
+og1chat/_strings_work/
+og1chat/hermes_string_table.txt
+og1chat/hermes_identifiers.txt
