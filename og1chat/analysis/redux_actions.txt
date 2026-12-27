@@ -1,0 +1,12 @@
+getChatListAction
+getChatUsersAction
+getChatUsersDataAction
+getMessagesListAction
+getMoreChatListAction
+getMoreSearchChatListAction
+getSearchChatListAction
+handleMessageAction
+leaveFromChatAction
+removeOtherMessageAction
+sendMessageAction
+updateChatSettingsAction
