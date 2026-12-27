@@ -1,0 +1,166 @@
+' already deleted
+/gw/v1/chatter/delete-message
+/gw/v1/chatter/messages/delete-other
+Local address of the network connection - IP address or Unix domain socket name.
+Local address of the network connection mapping to Unix domain socket name.
+Peer address of the network connection - IP address or Unix domain socket name.
+Peer address of the network connection - Unix domain socket name
+Trying to subscribe to unknown event: 
+Trying to subscribe to unknown event: "%s"
+Unable to delete the default native firebase app instance.
+Unsubscribed
+WebsocketTransport
+__centrifuge_debug:connect_frame_sent
+__centrifuge_debug:transport_initialized
+_centrifuge
+_clearResubscribeTimeout
+_deferredUnsubscribe
+_delete
+_deleteApp
+_deleted
+_getResubscribeDelay
+_handleUnsubscribe
+_isUnsubscribed
+_maxResubscribeDelay
+_minResubscribeDelay
+_mustDeferUnsubscribe
+_recordRemovedUnsubscribe
+_removedSubscriptionUnsubscribed
+_removedUnsubscribes
+_resubscribeAttempts
+_resubscribeTimeout
+_scheduleResubscribe
+_setUnsubscribed
+_socketId
+_subscribe
+_subscribeCallFlow
+_subscribeError
+_subscribeFlow
+_subscribeWithoutToken
+_unsubscribe
+can_delete_my_message
+can_delete_other_message
+centrifuge-protobuf
+centrifuge.debug
+centrifugo
+centrifugo-error
+centrifugo.connect
+client will use websocket
+delay subscribe on
+delete
+delete-l
+delete-m
+delete-s
+deleteAllIndexes
+deleteAllPersistentCacheIndexes()
+deleteApp
+deleteApp()
+deleteChannel
+deleteChannelGroup
+deleteDoc()
+deleteField()
+deleteHandlerEventEntry
+deleteHeader
+deleteInstallations()
+deleteMessageFromSending
+deleteObject()
+deletePhotos
+deleteProperty
+deleteRule
+deleteSendingMessage
+deleteSession
+deleteTimer
+deleteToken
+deleteToken()
+deleteUnsentReports
+deleteUnsentReports()
+deleteUser
+deleteUser()
+deleted
+firebase.messaging().deleteToken(*) 'appName' expected a string.
+firebase.messaging().deleteToken(*) 'senderId' expected a string.
+firebase.messaging().subscribeToTopic(*) 'topic' expected a string value.
+firebase.messaging().subscribeToTopic(*) 'topic' must not include "/".
+firebase.messaging().unsubscribeFromTopic(*) 'topic' expected a string value.
+firebase.messaging().unsubscribeFromTopic(*) 'topic' must not include "/".
+insufficient permissions to delete other message
+is_deleted
+join for a subscription that is not subscribed
+leave for a subscription that is not subscribed
+map subscribe: epoch changed during live transition, restarting
+map subscribe: epoch changed during snapshot pagination, restarting
+map subscribe: epoch changed during stream, restarting
+map subscribe: fetching snapshot page
+map subscribe: fetching stream from offset
+map subscribe: recovering from position, skipping to stream phase
+map subscribe: server forced LIVE transition during state pagination
+map subscribe: server forced LIVE transition during stream
+map subscribe: snapshot complete, transitioning to stream phase
+map subscribe: unrecoverable position, restarting from scratch
+maxResubscribeDelay
+messaging_message_deleted
+minResubscribeDelay
+not in subscribing state, skip resubscribe scheduling
+notifee.deleteChannel(*) 'channelId' expected a string value.
+notifee.deleteChannelGroup(*) 'channelGroupId' expected a string value.
+publication
+publication for a subscription that is not subscribed
+publications
+resubscribe scheduled after 
+socket
+socketChannels
+socketChat
+socketError
+socketEvents
+socketId
+socketPath
+starting map subscribe on
+subscribe
+subscribe called
+subscribe timeout
+subscribeCalled
+subscribeData
+subscribeFailed
+subscribeForKeyboardEvents
+subscribeGlobalError
+subscribeThrottled
+subscribeTimeout
+subscribeToSensorAvailability
+subscribeToStore
+subscribeToTopic
+subscribeToTopic()
+subscribeToken
+subscribed
+subscribers
+subscribersByTag
+subscribersFor
+subscriptionUnsubscribed
+time_last_read_message_by_anyone
+time_last_read_message_by_me
+time_last_read_message_by_users
+tryUnsubscribe
+tryUnsubscribeSelf
+typing_room
+unsubscribe
+unsubscribe called
+unsubscribe command of a closed transport rejected
+unsubscribe error
+unsubscribe push for a previous subscription
+unsubscribeCalled
+unsubscribeError
+unsubscribeFromKeyboardEvents
+unsubscribeFromKeyboardVisibility
+unsubscribeFromTopic
+unsubscribeFromTopic()
+unsubscribeWrapper
+unsubscribed
+unsubscribedCodes
+user does not have permission to delete messages
+websocket
+websocket.connect
+websocket.state
+websocketClosed
+websocketFailed
+websocketMessage
+websocketOpen
+wstyping
